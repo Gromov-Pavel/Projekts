@@ -1,6 +1,6 @@
 # Политика конфиденциальности «IPSC тренировОчка»
 
-Редакция от 3 ноября 2026 года для Android 0.19.1 и Zepp 0.10.1 (IPSC Training).
+Редакция от 10 ноября 2026 года для Android 0.21.0, Zepp 0.11.0 и Garmin 0.2.0 (IPSC Training).
 
 Разработчик: Павел Громов. Контакт по вопросам приложения и данных: pavgromov@gmail.com.
 
@@ -12,7 +12,7 @@
 
 Bluetooth используется для поиска и подключения выбранных таймеров и часов. Имена, адреса и служебные данные устройства нужны для соединения, управления, получения результатов и переподключения. На старых версиях Android поиск Bluetooth может требовать системного разрешения местоположения; приложение не использует его для построения истории перемещений.
 
-Приложение часов сохраняет локальные настройки, выбранное устройство и служебные сведения о паре. При работе через телефон Zepp Side Service передаёт состояние и команды локальному серверу Android внутри телефона. Связь подтверждается пользователем, служебные ключи сохраняются локально. Видео через этот мост не передаются. В прямом режиме часы работают с выбранным Bluetooth-таймером без переноса истории в телефон.
+Приложения часов Zepp и Garmin сохраняют локальные настройки, выбранное устройство, служебные сведения о паре и последние 30 проходов с временами выстрелов. При добавлении нового прохода сверх этого количества самый старый вытесняется. В режиме телефона полный список времён передаётся на часы через выбранный мост, в прямом режиме собирается на часах. При работе через телефон Zepp Side Service передаёт состояние и команды локальному серверу Android внутри телефона. Связь подтверждается пользователем, служебные ключи сохраняются локально. Видео через этот мост не передаются. В прямом режиме часы работают с выбранным Bluetooth-таймером без переноса истории в телефон.
 
 При выборе Garmin официальный Connect IQ SDK обменивается командами и состоянием с выбранными часами через Garmin Connect. В приложение передаются сведения об устройстве и доставке сообщений, необходимые для связи. Платформа Garmin обрабатывает свои учётные и технические данные по собственной политике. Видео и исходный звук через Garmin не передаются.
 
@@ -23,6 +23,8 @@ Bluetooth используется для поиска и подключения
 Микрофон нужен только для соответствующих функций таймера. Bluetooth — для внешних устройств. Доступ к выбранным файлам — для импорта и видеоразбора. Уведомления и фоновые службы — для индикации и продолжения активной тренировки при сворачивании или блокировке. Начатую запись можно завершить штатной кнопкой; принудительная остановка процесса прекращает её. Отказ от разрешений ограничивает соответствующую функцию, ручной ввод результатов не требует микрофона или внешнего таймера.
 
 ## Передача данных
+
+Экспериментальный профиль выстрела сравнивает спектр и затухание событий выбранного видео локально. Отсеянные отметки можно восстановить вручную.
 
 Приложение не отправляет результаты, пользовательские видео или звук микрофона на сервер разработчика для обучения либо аналитики. Пользователь сам выбирает экспорт и получателя через системное меню отправки. Получившие файл приложения и сервисы обрабатывают его по своим правилам. До отправки убедитесь, что вправе передавать сведения об участниках и изображения людей.
 
@@ -45,6 +47,8 @@ Developer: Pavel Gromov. Contact: pavgromov@gmail.com.
 The app stores shooter names, exercises, results, comments, selected videos and shot markers locally. Microphone audio is processed locally for shot detection; this mode does not save a separate audio recording. Video audio is analyzed on the device. Video previews and exports may be created locally. The developer does not operate a training-data collection server or use advertising or developer analytics SDKs.
 
 Bluetooth connects the selected timer or watch. Device names, addresses and pairing data are used for connection and reconnection. Zepp Side Service exchanges commands and state with the phone app through a local loopback connection. The official Garmin Connect IQ SDK communicates with selected Garmin watches through Garmin Connect. User videos and microphone audio are not transmitted through these watch links. Zepp and Garmin handle their own account and platform data under their respective policies. Screen dimensions are read to adapt the watch layout.
+
+Zepp and Garmin watch apps store the latest 30 runs and their shot times locally. Adding a run beyond this limit replaces the oldest. Phone mode transfers the full shot-time list through the selected watch link. Direct mode records it on the watch. The experimental video shot profile compares audio features locally and allows manual restoration of excluded markers.
 
 Exports are shared only at the user's request using the system share menu. Local settings and files remain until removed using app or system controls. The app may retain local journal recovery copies. Clearing app storage removes its private data; separately exported files must be removed from their destinations. Watch and companion-app data can be removed using the corresponding platform controls.
 
